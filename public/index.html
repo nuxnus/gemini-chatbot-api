@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Chatbot - Green Theme</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style type="text/tailwindcss">
+        /* 
+         * Using type="text/tailwindcss" to ensure the Tailwind CDN script processes these @apply rules.
+         * This is crucial for styling dynamically generated elements like chat messages.
+         */
+        .message {
+            @apply px-4 py-2 rounded-xl max-w-[80%] break-words;
+        }
+        /* User messages are blue and aligned to the right */
+        .user-message {
+            @apply bg-blue-600 text-white self-end rounded-br-none;
+        }
+        /* Bot messages are green and aligned to the left */
+        .bot-message {
+            @apply bg-green-600 text-white self-start rounded-bl-none;
+        }
+        /* Styling for generated links and text formats within bot messages */
+        .bot-message a {
+            @apply text-blue-200 underline hover:text-blue-100;
+        }
+        .bot-message strong {
+            @apply font-bold;
+        }
+        .bot-message em {
+            @apply italic;
+        }
+        .bot-message ul, .bot-message ol {
+            @apply pt-2;
+        }
+        .bot-message ul {
+            @apply list-disc list-inside;
+        }
+        .bot-message ol {
+            @apply list-decimal list-inside;
+        }
+        .bot-message li {
+            @apply mb-1;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen font-sans">
+
+    <!-- Main Chat Container -->
+    <div id="chat-container" class="w-full max-w-2xl h-[95vh] md:h-[90vh] flex flex-col bg-white shadow-2xl rounded-lg">
+        
+        <!-- Header -->
+        <div class="p-4 border-b bg-green-600 text-white rounded-t-lg">
+            <h1 class="text-xl font-semibold">Gemini AI Chat</h1>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div id="chat-box" class="flex-1 p-6 overflow-y-auto flex flex-col gap-4">
+            <!-- Messages are dynamically added here -->
+            <div class="message bot-message">
+                Hello! How can I assist you today?
+            </div>
+        </div>
+
+        <!-- Input Form -->
+        <form id="chat-form" class="p-4 bg-gray-50 border-t flex items-center rounded-b-lg">
+            <input type="text" id="user-input" placeholder="Type a message..." autocomplete="off"
+                   class="flex-1 w-full rounded-full py-2 px-4 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500">
+            <button type="submit"
+                    class="ml-4 bg-green-600 text-white rounded-full p-2 w-11 h-11 flex items-center justify-center hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
